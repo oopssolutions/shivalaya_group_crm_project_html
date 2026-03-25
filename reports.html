@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics - Shivalaya</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-light-gray">
+
+    <div class="d-flex w-100 min-vh-100" style="overflow: hidden;">
+
+        <!-- Sidebar -->
+        <aside class="sidebar bg-white p-lg-3 d-flex flex-column shadow-sm overflow-y-auto offcanvas-lg offcanvas-start"
+            tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel" style="width: 260px; z-index: 1045;">
+
+            <div class="offcanvas-header d-lg-none border-bottom px-3 py-3">
+                <img src="img/logo.png" alt="Shivalaya Logo" class="img-fluid" style="max-height: 40px;">
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu"
+                    aria-label="Close"></button>
+            </div>
+
+            <div class="offcanvas-body d-flex flex-column p-3 p-lg-0 mt-lg-0">
+                <div class="mb-5 text-center mt-3 d-none d-lg-block">
+                    <img src="img/logo.png" alt="Shivalaya Logo" class="img-fluid" style="max-height: 55px;">
+                </div>
+
+                <nav class="nav flex-column gap-1 w-100">
+                    <a class="nav-link text-dark-gray px-3 py-2 fw-medium d-flex align-items-center" href="dashboard.html"><i class="bi bi-grid-fill me-2 fs-5"></i> <span>Dashboard</span></a>
+                    <a class="nav-link text-dark-gray px-3 py-2 fw-medium d-flex align-items-center" href="projects.html"><i class="bi bi-briefcase-fill me-2 fs-5"></i> <span>Project Management</span></a>
+                    <a class="nav-link text-dark-gray px-3 py-2 fw-medium d-flex align-items-center" href="#"><i class="bi bi-person-badge-fill me-2 fs-5"></i> <span>Supervisor Panel</span></a>
+                    <a class="nav-link text-dark-gray px-3 py-2 fw-medium d-flex align-items-center" href="#"><i class="bi bi-list-task me-2 fs-5"></i> <span>Worker Tasks</span></a>
+                    <a class="nav-link text-dark-gray px-3 py-2 fw-medium d-flex align-items-center" href="#"><i class="bi bi-cpu-fill me-2 fs-5"></i> <span>Engineer Dashboard</span></a>
+                    <a class="nav-link text-dark-gray px-3 py-2 fw-medium d-flex align-items-center" href="#"><i class="bi bi-file-earmark-text-fill me-2 fs-5"></i> <span>Work Orders</span></a>
+                    <a class="nav-link text-dark-gray px-3 py-2 fw-medium d-flex align-items-center" href="#"><i class="bi bi-tags-fill me-2 fs-5"></i> <span>Work Classification</span></a>
+                    <a class="nav-link text-dark-gray px-3 py-2 fw-medium d-flex align-items-center" href="#"><i class="bi bi-grid-3x3-gap-fill me-2 fs-5"></i> <span>Categories</span></a>
+                    <a class="nav-link active bg-yellow text-white rounded px-3 py-2 mb-1 fw-semibold d-flex align-items-center" href="#"><i class="bi bi-graph-up-arrow me-2 fs-5"></i> <span>Reports & Analytics</span></a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-grow-1 d-flex flex-column h-100 overflow-hidden bg-light-gray" style="z-index: 1;">
+
+            <!-- Topbar -->
+            <header class="topbar border-bottom bg-white px-3 px-md-4 py-3 d-flex justify-content-between align-items-center shadow-sm">
+                <div class="d-flex align-items-center flex-grow-1">
+                    <button class="btn btn-light d-lg-none me-2 me-md-3 rounded-3" type="button"
+                        data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <!-- Sidebar Toggle for Desktop -->
+                    <button class="sidebar-toggle-btn d-none d-lg-flex me-3 border-0" type="button" onclick="toggleSidebar()">
+                        <i class="bi bi-layout-sidebar-inset fs-5"></i>
+                    </button>
+                    <div class="search-bar border rounded px-3 py-2 d-none d-md-flex align-items-center w-50" style="max-width: 400px;">
+                        <i class="bi bi-search text-muted me-2"></i>
+                        <input type="text" class="border-0 bg-transparent w-100 outline-none fs-14" placeholder="Search">
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 gap-md-4">
+                    <div class="position-relative notification-btn rounded-circle d-flex align-items-center justify-content-center cursor-pointer" style="width: 42px; height: 42px;">
+                        <i class="bi bi-bell text-dark fs-5"></i>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 cursor-pointer pt-1 pb-1 px-1 px-md-2 rounded hover-bg-light">
+                        <img src="img/avatar.png" alt="Admin" class="rounded-circle" style="width: 38px; height: 38px;">
+                        <span class="fw-medium text-dark fs-14 d-none d-sm-block">Admin User</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable Content -->
+            <div class="px-3 px-md-4 py-4 overflow-y-auto w-100 h-100 pb-5">
+
+                <!-- Header Section -->
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+                    <div>
+                        <h4 class="fw-bold mb-0 text-yellow">Reports & Analytics</h4>
+                        <p class="text-muted fs-14 mb-0">Comprehensive construction performance analytics</p>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <select class="form-select border-0 shadow-sm px-3 rounded-2 fs-14 fw-medium" style="max-width: 150px;">
+                            <option selected>March 2026</option>
+                            <option>February 2026</option>
+                        </select>
+                        <button class="btn btn-primary-custom px-4 rounded-3 fs-14 shadow-sm border-0">Export Report</button>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="row g-3 g-md-4 mb-4">
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card border-0 shadow-sm p-4 border-radius-custom h-100 bg-white">
+                            <h2 class="fw-bold mb-1 text-dark">$42.8M</h2>
+                            <span class="fs-14 fw-medium text-muted">Total Budget</span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card border-0 shadow-sm p-4 border-radius-custom h-100 bg-white">
+                            <h2 class="fw-bold mb-1 text-dark">$38.1M</h2>
+                            <span class="fs-14 fw-medium text-muted">Actual Spend</span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card border-0 shadow-sm p-4 border-radius-custom h-100 bg-white">
+                            <h2 class="fw-bold mb-1 text-dark">148</h2>
+                            <span class="fs-14 fw-medium text-muted">Workforce</span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="card border-0 shadow-sm p-4 border-radius-custom h-100 bg-white">
+                            <h2 class="fw-bold mb-1 text-dark">$11.2M</h2>
+                            <span class="fs-14 fw-medium text-muted">Material Cost</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Grid -->
+                <div class="row g-4 mb-4">
+                    <!-- Left Column -->
+                    <div class="col-12 col-lg-8">
+                        <!-- Budget vs Actual Expenditure -->
+                        <div class="card border-0 shadow-sm p-4 border-radius-custom bg-white mb-4">
+                            <h6 class="fw-bold text-dark mb-0">Budget vs Actual Expenditure</h6>
+                            <p class="text-muted fs-12 mb-4">Monthly comparison ($K)</p>
+                            <div style="height: 250px;">
+                                <canvas id="budgetExpChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Workforce Performance -->
+                        <div class="card border-0 shadow-sm p-4 border-radius-custom bg-white">
+                            <h6 class="fw-bold text-dark mb-0">Workforce Performance</h6>
+                            <p class="text-muted fs-12 mb-4">Weekly headcount by category</p>
+                            <div style="height: 250px;">
+                                <canvas id="workforceChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-12 col-lg-4">
+                        <!-- Site Progress Report -->
+                        <div class="card border-0 shadow-sm p-4 border-radius-custom bg-white mb-4 h-50">
+                            <h6 class="fw-bold text-dark mb-0">Site Progress Report</h6>
+                            <p class="text-muted fs-12 mb-4">All active sites</p>
+                            <div class="d-flex flex-column gap-4 mt-3">
+                                <div>
+                                    <div class="d-flex justify-content-between mb-1 fs-13 fw-medium">
+                                        <span>Tower Block A</span>
+                                        <span>78%</span>
+                                    </div>
+                                    <div class="progress bg-light-orange" style="height: 8px;">
+                                        <div class="progress-bar bg-success rounded-pill" style="width: 78%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="d-flex justify-content-between mb-1 fs-13 fw-medium">
+                                        <span>Highway Bridge</span>
+                                        <span>78%</span>
+                                    </div>
+                                    <div class="progress bg-light-orange" style="height: 8px;">
+                                        <div class="progress-bar bg-success rounded-pill" style="width: 78%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="d-flex justify-content-between mb-1 fs-13 fw-medium">
+                                        <span>Commercial Plaza</span>
+                                        <span>78%</span>
+                                    </div>
+                                    <div class="progress bg-light-orange" style="height: 8px;">
+                                        <div class="progress-bar bg-success rounded-pill" style="width: 78%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Material Usage Analytics -->
+                        <div class="card border-0 shadow-sm p-4 border-radius-custom bg-white h-50">
+                            <h6 class="fw-bold text-dark mb-0">Material Usage Analytics</h6>
+                            <p class="text-muted fs-12 mb-4">Breakdown by material type</p>
+                            <div class="d-flex align-items-center h-100 px-3">
+                                <div style="width: 130px; height: 130px;">
+                                    <canvas id="materialChart"></canvas>
+                                </div>
+                                <div class="ms-4 flex-grow-1">
+                                    <div class="d-flex align-items-center justify-content-between mb-1">
+                                        <span class="fs-12"><i class="bi bi-circle-fill text-success me-2" style="font-size: 8px;"></i> Cement</span>
+                                        <span class="fs-12 fw-bold text-muted">28%</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mb-1">
+                                        <span class="fs-12"><i class="bi bi-circle-fill text-warning me-2" style="font-size: 8px;"></i> Steel</span>
+                                        <span class="fs-12 fw-bold text-muted">22%</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mb-1">
+                                        <span class="fs-12"><i class="bi bi-circle-fill text-primary me-2" style="font-size: 8px;"></i> Bricks</span>
+                                        <span class="fs-12 fw-bold text-muted">18%</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between mb-1">
+                                        <span class="fs-12"><i class="bi bi-circle-fill text-dark me-2" style="font-size: 8px; color: #fbbf24 !important;"></i> Sand & Gravel</span>
+                                        <span class="fs-12 fw-bold text-muted">15%</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <span class="fs-12"><i class="bi bi-circle-fill text-danger me-2" style="font-size: 8px;"></i> Other</span>
+                                        <span class="fs-12 fw-bold text-muted">17%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Export Report Options -->
+                <div class="card border-0 shadow-sm p-4 border-radius-custom bg-white">
+                    <h6 class="fw-bold text-dark mb-4">Export Report Options</h6>
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-6 col-lg-3">
+                            <div class="border rounded-3 p-3 d-flex align-items-center cursor-pointer hover-bg-light transition-all border-yellow">
+                                <i class="bi bi-download fs-4 me-3 text-dark"></i>
+                                <div>
+                                    <p class="mb-0 fw-bold fs-14">Site Progress Report</p>
+                                    <span class="text-muted fs-12">PDF format</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-3">
+                            <div class="border rounded-3 p-3 d-flex align-items-center cursor-pointer hover-bg-light transition-all">
+                                <i class="bi bi-download fs-4 me-3 text-dark"></i>
+                                <div>
+                                    <p class="mb-0 fw-bold fs-14">Budget Summary</p>
+                                    <span class="text-muted fs-12">XLSX format</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-3">
+                            <div class="border rounded-3 p-3 d-flex align-items-center cursor-pointer hover-bg-light transition-all">
+                                <i class="bi bi-download fs-4 me-3 text-dark"></i>
+                                <div>
+                                    <p class="mb-0 fw-bold fs-14">Workforce Report</p>
+                                    <span class="text-muted fs-12">PDF format</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-3">
+                            <div class="border rounded-3 p-3 d-flex align-items-center cursor-pointer hover-bg-light transition-all">
+                                <i class="bi bi-download fs-4 me-3 text-dark"></i>
+                                <div>
+                                    <p class="mb-0 fw-bold fs-14">Material Analytics</p>
+                                    <span class="text-muted fs-12">CSV format</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Script -->
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Budget Curve Chart
+            const ctxBudget = document.getElementById('budgetExpChart').getContext('2d');
+            const budgetGradient = ctxBudget.createLinearGradient(0, 0, 0, 300);
+            budgetGradient.addColorStop(0, 'rgba(59, 130, 246, 0.5)');
+            budgetGradient.addColorStop(1, 'rgba(59, 130, 246, 0)');
+
+            new Chart(ctxBudget, {
+                type: 'line',
+                data: {
+                    labels: ['1', '2', '3', '4'],
+                    datasets: [{
+                        data: [2.8, 2, 3.8, 2.1],
+                        borderColor: '#3b82f6',
+                        borderWidth: 3,
+                        backgroundColor: budgetGradient,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#3b82f6',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { 
+                            beginAtZero: true, 
+                            max: 4, 
+                            ticks: { stepSize: 0.5, font: { size: 10 } },
+                            grid: { color: '#f3f4f6' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Workforce Bar Chart
+            const ctxWorkforce = document.getElementById('workforceChart').getContext('2d');
+            new Chart(ctxWorkforce, {
+                type: 'bar',
+                data: {
+                    labels: ['W1', 'W2', 'W3', 'W4'],
+                    datasets: [
+                        { label: 'Total', data: [160, 160, 160, 160], backgroundColor: '#bdc3c7', barThickness: 25 },
+                        { label: 'Active', data: [100, 100, 100, 100], backgroundColor: '#fbbf24', barThickness: 15 },
+                        { label: 'Idle', data: [25, 25, 25, 25], backgroundColor: '#3b82f6', barThickness: 10 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { max: 160, ticks: { stepSize: 40, font: { size: 10 } } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Material Doughnut Chart
+            const ctxMaterial = document.getElementById('materialChart').getContext('2d');
+            new Chart(ctxMaterial, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Cement', 'Steel', 'Bricks', 'Sand', 'Other'],
+                    datasets: [{
+                        data: [28, 22, 18, 15, 17],
+                        backgroundColor: ['#10b981', '#fbbf24', '#3b82f6', '#312e81', '#ef4444'],
+                        borderWidth: 0,
+                        cutout: '75%'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

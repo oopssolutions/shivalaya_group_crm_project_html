@@ -1,0 +1,442 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #000000; /* Fallback for the outer screen */
+    margin: 0;
+}
+
+/* Base modal container */
+.custom-container {
+    padding: 2rem;
+}
+
+.auth-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    width: 100%;
+    max-width: 900px;
+    min-height: 550px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Left Panel Styles */
+.left-panel {
+    background-color: #2b303b;
+    position: relative;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.left-panel-text {
+    z-index: 2;
+    margin-top: 25%;
+}
+
+.left-panel-text h2 {
+    color: #ffffff;
+    font-size: 32px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.left-panel-img {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 350px;
+    z-index: 1;
+}
+
+/* Right Panel Styles */
+.right-panel {
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 340px;
+}
+
+.auth-title {
+    color: #171b26;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+/* Role Selection Options */
+.role-option {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.role-option:hover {
+    border-color: #d1d5db;
+}
+
+.role-option.selected {
+    border-color: #fbbf24;
+}
+
+.role-text {
+    font-size: 13px;
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.role-option.selected .role-text {
+    color: #6b7280;
+}
+
+/* Custom Radio */
+.role-radio {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #d1d5db;
+    cursor: pointer;
+}
+
+.role-radio:checked {
+    background-color: #ffffff;
+    border-color: #fbbf24;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fbbf24'/%3e%3c/svg%3e");
+    border-width: 1px;
+}
+
+.role-radio:focus {
+    box-shadow: 0 0 0 0.25rem rgba(251, 191, 36, 0.25);
+}
+
+/* Form Inputs */
+.form-label {
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    padding: 0.75rem 1rem;
+    font-size: 13px;
+    color: #4b5563;
+    font-weight: 500;
+}
+
+.form-control::placeholder {
+    color: #9ca3af;
+    font-weight: 400;
+}
+
+.form-control:focus {
+    border-color: #fbbf24;
+    box-shadow: 0 0 0 0.2rem rgba(251, 191, 36, 0.15);
+}
+
+/* Password Eye Icon Group */
+.input-group-text {
+    border-radius: 0 8px 8px 0;
+    border: 1px solid #e5e7eb;
+    border-left: none;
+    background-color: #ffffff;
+    cursor: pointer;
+    color: #6b7280;
+}
+
+.form-control.border-end-0 {
+    border-radius: 8px 0 0 8px;
+}
+
+.form-control.border-end-0:focus {
+    border-right-color: transparent;
+}
+.form-control.border-end-0:focus + .input-group-text {
+    border-color: #fbbf24;
+}
+
+/* Remember Me Checkbox */
+.custom-check .form-check-input {
+    border-color: #171b26;
+    border-radius: 3px;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.custom-check .form-check-input:checked {
+    background-color: #171b26;
+    border-color: #171b26;
+}
+
+.custom-check .form-check-input:focus {
+    box-shadow: 0 0 0 0.25rem rgba(23, 27, 38, 0.25);
+}
+
+.check-label {
+    font-size: 13px;
+    color: #6b7280;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* Buttons */
+.btn-primary-custom {
+    background-color: #fbbf24;
+    border-color: #fbbf24;
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 0.5rem 1.5rem;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(251, 191, 36, 0.3), 0 2px 4px -1px rgba(251, 191, 36, 0.2);
+}
+
+.btn-primary-custom:hover {
+    background-color: #f59e0b;
+    border-color: #f59e0b;
+    color: #ffffff;
+    box-shadow: 0 10px 15px -3px rgba(251, 191, 36, 0.3), 0 4px 6px -2px rgba(251, 191, 36, 0.2);
+}
+
+.btn-primary-custom:focus {
+    box-shadow: 0 0 0 0.25rem rgba(251, 191, 36, 0.5);
+}
+
+/* Dashboard Specific Styles */
+.bg-light-gray { background-color: #f8f9fa !important; }
+.text-dark-gray { color: #4b5563 !important; }
+.outline-none:focus { outline: none !important; box-shadow: none !important; }
+
+.text-yellow { color: #fbbf24 !important; }
+.bg-yellow { background-color: #fbbf24 !important; }
+.bg-light-yellow { background-color: #fff9e6 !important; }
+.bg-light-orange { background-color: #fef8eb !important; }
+
+.badge-card { transition: transform 0.2s ease; }
+.badge-card:hover { transform: translateY(-3px); }
+
+/* Job Panel Specifics */
+.bg-light-blueish { background-color: #f1f7ff !important; }
+
+.custom-job-table {
+    border-collapse: collapse !important;
+}
+.custom-job-table th, .custom-job-table td {
+    border-left: 1px solid #e5e7eb !important;
+    border-right: 1px solid #e5e7eb !important;
+}
+.custom-job-table thead th:first-child, .custom-job-table tbody td:first-child {
+    border-left: none !important;
+}
+.custom-job-table thead th:last-child, .custom-job-table tbody td:last-child {
+    border-right: none !important;
+}
+
+.btn-pagination {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+.btn-pagination:hover:not(.bg-yellow) {
+    background-color: #fef8eb;
+    color: #fbbf24;
+    border-color: #fbbf24 !important;
+}
+
+.border-primary-light { border-color: rgba(13, 110, 253, 0.2) !important; }
+.border-danger-light { border-color: rgba(220, 53, 69, 0.2) !important; }
+
+.icon-box {
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.fs-12 { font-size: 12px !important; }
+.fs-14 { font-size: 14px !important; }
+
+.badge-success-soft { background-color: #e6fced !important; color: #00c875 !important; }
+.badge-warning-soft { background-color: #fff9e6 !important; color: #fbbf24 !important; }
+.badge-idle-soft { background-color: #f3f4f6 !important; color: #6b7280 !important; }
+
+.custom-table th { font-weight: 600; color: #6b7280; }
+.custom-table tbody tr:hover { background-color: #f8f9fa; }
+
+.custom-badge {
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.sidebar .nav-link {
+    font-size: 14px; transition: all 0.2s; margin-bottom: 2px;
+}
+.sidebar .nav-link:hover:not(.active) {
+    background-color: #fef8eb; color: #fbbf24 !important;
+}
+
+.border-radius-custom { border-radius: 12px; }
+.notification-btn { background-color: #fef8eb; }
+
+/* Custom Scrollbar for modern look */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+/* Modal Styling */
+.modal-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #171b26;
+    margin-bottom: 8px;
+}
+
+.modal-input {
+    background-color: #eef3ff !important;
+    border: none !important;
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    border-radius: 6px !important;
+    color: #4b5563 !important;
+}
+
+.modal-input::placeholder {
+    color: #6b7280;
+}
+
+.modal-input:focus {
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2) !important;
+}
+
+.hover-scale {
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.hover-scale:hover {
+    transform: scale(1.01);
+    background-color: #f59e0b !important;
+}
+
+.btn-close-white {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Supervisor Dashboard Specifics */
+.bg-success-soft { background-color: #ecfdf5 !important; }
+.bg-danger-soft { background-color: #fef2f2 !important; }
+.text-success { color: #10b981 !important; }
+.text-danger { color: #ef4444 !important; }
+
+.bg-light-yellow { background-color: #fffbeb !important; }
+.bg-light-orange { background-color: #fff9ed !important; }
+
+.fs-15 { font-size: 15px; }
+
+.btn-link { text-decoration: none; }
+.btn-link:hover { opacity: 0.8; }
+
+/* Sidebar and Layout Transitions */
+.sidebar { transition: width 0.3s ease; }
+.main-content { transition: margin-left 0.3s ease; }
+
+/* Desktop Sidebar Toggle Logic */
+@media (min-width: 992px) {
+    body.sidebar-collapsed .sidebar {
+        width: 80px !important;
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+    }
+    body.sidebar-collapsed .sidebar .nav-link span,
+    body.sidebar-collapsed .sidebar .mb-5 {
+        display: none !important;
+    }
+    body.sidebar-collapsed .sidebar .nav-link i {
+        margin-right: 0 !important;
+        font-size: 1.5rem !important;
+        width: 100%;
+        text-align: center;
+    }
+    body.sidebar-collapsed .sidebar .nav-link {
+        justify-content: center;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+.sidebar-toggle-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background-color: #fef8eb;
+    color: #fbbf24;
+    transition: all 0.2s;
+}
+.sidebar-toggle-btn:hover {
+    background-color: #fbbf24;
+    color: #ffffff;
+}
+
+/* Form Section Collapse Styling */
+.section-header-collapse {
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.section-header-collapse:hover {
+    opacity: 0.9;
+}
+.section-header-collapse h6 i {
+    transition: transform 0.3s;
+}
+.section-header-collapse[aria-expanded="true"] h6 i {
+    transform: rotate(180deg);
+}
+
+@media (max-width: 768px) {
+    .supervisor-list .border-start {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 10px;
+        padding: 15px !important;
+    }
+    .supervisor-list .flex-grow-1 {
+        width: 100%;
+        text-align: left !important;
+        padding: 0 !important;
+    }
+    .supervisor-list .justify-content-end {
+        justify-content: flex-start !important;
+        margin-top: 10px;
+    }
+}
+
+/* Common Utilities */
+.border-yellow { border-color: #fbbf24 !important; }
+.transition-all { transition: all 0.2s ease-in-out; }
+.hover-bg-light:hover { background-color: #f8f9fa !important; }
+.fs-11 { font-size: 11px !important; }
+.fs-13 { font-size: 13px !important; }
+

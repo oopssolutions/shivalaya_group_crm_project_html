@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supervisor Dashboard - Shivalaya</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-light-gray">
+
+    <div class="d-flex w-100 min-vh-100" style="overflow: hidden;">
+
+        <!-- Sidebar (Responsive using Offcanvas) -->
+        <aside class="sidebar bg-white p-lg-3 d-flex flex-column shadow-sm overflow-y-auto offcanvas-lg offcanvas-start"
+            tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel" style="width: 260px; z-index: 1045;">
+
+            <div class="offcanvas-header d-lg-none border-bottom px-3 py-3">
+                <img src="img/logo.png" alt="Shivalaya Logo" class="img-fluid" style="max-height: 40px;">
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebarMenu"
+                    aria-label="Close"></button>
+            </div>
+
+            <div class="offcanvas-body d-flex flex-column p-3 p-lg-0 mt-lg-0">
+                <div class="mb-5 text-center mt-3 d-none d-lg-block">
+                    <img src="img/logo.png" alt="Shivalaya Logo" class="img-fluid" style="max-height: 55px;">
+                </div>
+
+                <nav class="nav flex-column gap-1 w-100">
+                    <a class="nav-link text-dark-gray px-3 py-2 fw-medium d-flex align-items-center" href="dashboard.html"><i class="bi bi-grid-fill me-2 fs-5"></i> <span>Dashboard</span></a>
+                    <a class="nav-link text-dark-gray px-3 py-2 fw-medium d-flex align-items-center" href="projects.html"><i class="bi bi-briefcase-fill me-2 fs-5"></i> <span>Project Management</span></a>
+                    <a class="nav-link active bg-yellow text-white rounded px-3 py-2 mb-1 fw-semibold d-flex align-items-center" href="supervisor_dashboard.html"><i class="bi bi-person-badge-fill me-2 fs-5"></i> <span>Supervisor Panel</span></a>
+                    <a class="nav-link text-dark-gray px-3 py-2 fw-medium d-flex align-items-center" href="employees.html"><i class="bi bi-people-fill me-2 fs-5"></i> <span>Employee Panel</span></a>
+                    <a class="nav-link text-dark-gray px-3 py-2 fw-medium d-flex align-items-center" href="jobs.html"><i class="bi bi-hammer me-2 fs-5"></i> <span>Job Panel</span></a>
+                    <a class="nav-link text-dark-gray px-3 py-2 fw-medium d-flex align-items-center" href="job_classifications.html"><i class="bi bi-tags-fill me-2 fs-5"></i> <span>Job Classification</span></a>
+                    <a class="nav-link text-dark-gray px-3 py-2 fw-medium d-flex align-items-center" href="reports.html"><i class="bi bi-graph-up-arrow me-2 fs-5"></i> <span>Reports & Analytics</span></a>
+                </nav>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-grow-1 d-flex flex-column h-100 overflow-hidden bg-light-gray" style="z-index: 1;">
+
+            <!-- Topbar -->
+            <header
+                class="topbar border-bottom bg-white px-3 px-md-4 py-3 d-flex justify-content-between align-items-center shadow-sm">
+
+                <div class="d-flex align-items-center flex-grow-1">
+                    <button class="btn btn-light d-lg-none me-2 me-md-3 rounded-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                    <!-- Sidebar Toggle for Desktop -->
+                    <button class="sidebar-toggle-btn d-none d-lg-flex me-3 border-0" type="button" onclick="toggleSidebar()">
+                        <i class="bi bi-layout-sidebar-inset fs-5"></i>
+                    </button>
+
+                    <!-- Search -->
+                    <div class="search-bar border rounded px-3 py-2 d-none d-md-flex align-items-center w-50"
+                        style="max-width: 400px;">
+                        <i class="bi bi-search text-muted me-2"></i>
+                        <input type="text" class="border-0 bg-transparent w-100 outline-none fs-14"
+                            placeholder="Search">
+                    </div>
+                </div>
+
+                <!-- Action Icons -->
+                <div class="d-flex align-items-center gap-2 gap-md-4">
+                    <!-- Mobile Search Icon -->
+                    <button
+                        class="btn btn-light d-md-none rounded-circle d-flex align-items-center justify-content-center"
+                        style="width: 40px; height: 40px;">
+                        <i class="bi bi-search text-dark"></i>
+                    </button>
+
+                    <!-- Notifications -->
+                    <div class="position-relative notification-btn rounded-circle d-flex align-items-center justify-content-center cursor-pointer"
+                        style="width: 42px; height: 42px;">
+                        <i class="bi bi-bell text-dark fs-5"></i>
+                    </div>
+
+                    <!-- Profile -->
+                    <div
+                        class="d-flex align-items-center gap-2 cursor-pointer pt-1 pb-1 px-1 px-md-2 rounded hover-bg-light">
+                        <img src="img/avatar.png" alt="Admin" class="rounded-circle" style="width: 38px; height: 38px;">
+                        <span class="fw-medium text-dark fs-14 d-none d-sm-block">Admin User</span>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- Dashboard Content Scrollable Area -->
+            <div class="px-3 px-md-4 py-4 overflow-y-auto w-100 h-100 pb-5">
+                <h4 class="fw-bold mb-4 text-yellow text-center text-sm-start">Supervisor Dashboard</h4>
+
+                <!-- KPI Widgets Row -->
+                <div class="row g-3 g-md-4 mb-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card h-100 border-0 shadow-sm border-radius-custom p-1">
+                            <div class="card-body d-flex justify-content-between align-items-center p-3">
+                                <div>
+                                    <p class="text-dark-gray mb-1 fs-14 fw-medium">Active Sites</p>
+                                    <h2 class="mb-0 fw-bold text-dark">24</h2>
+                                </div>
+                                <div class="bg-light-yellow text-yellow rounded-3 p-2">
+                                    <i class="bi bi-geo-alt-fill fs-3"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card h-100 border-0 shadow-sm border-radius-custom p-1">
+                            <div class="card-body d-flex justify-content-between align-items-center p-3">
+                                <div>
+                                    <p class="text-dark-gray mb-1 fs-14 fw-medium">Ongoing Projects</p>
+                                    <h2 class="mb-0 fw-bold text-dark">15</h2>
+                                </div>
+                                <div class="bg-light-yellow text-yellow rounded-3 p-2">
+                                    <i class="bi bi-journal-text fs-3"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card h-100 border-0 shadow-sm border-radius-custom p-1">
+                            <div class="card-body d-flex justify-content-between align-items-center p-3">
+                                <div>
+                                    <p class="text-dark-gray mb-1 fs-14 fw-medium">Total Supervisor</p>
+                                    <h2 class="mb-0 fw-bold text-dark">148</h2>
+                                </div>
+                                <div class="bg-light-yellow text-yellow rounded-3 p-2">
+                                    <i class="bi bi-people-fill fs-3"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card h-100 border-0 shadow-sm border-radius-custom p-1">
+                            <div class="card-body d-flex justify-content-between align-items-center p-3">
+                                <div>
+                                    <p class="text-dark-gray mb-1 fs-14 fw-medium">Total Engineers</p>
+                                    <h2 class="mb-0 fw-bold text-dark">148</h2>
+                                </div>
+                                <div class="bg-light-yellow text-yellow rounded-3 p-2">
+                                    <i class="bi bi-people-fill fs-3"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Content Section -->
+                <div class="row g-4 mb-4">
+                    <!-- Assigned Sites -->
+                    <div class="col-lg-5">
+                        <div class="card border-0 shadow-sm border-radius-custom h-100">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold mb-4 text-dark">Assigned Sites</h5>
+                                
+                                <div class="assigned-site-card p-3 mb-3 rounded-3 bg-light-orange border-0">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h6 class="fw-bold mb-0 text-dark">Tower Block A</h6>
+                                        <span class="badge bg-success-soft text-success px-3 py-1 rounded-pill fs-12 fw-medium">On Track</span>
+                                    </div>
+                                    <div class="d-flex gap-3 mb-3 text-muted fs-12">
+                                        <span><i class="bi bi-people me-1"></i> 34 workers</span>
+                                        <span><i class="bi bi-tools me-1"></i> 5 machines</span>
+                                    </div>
+                                    <div class="progress rounded-pill bg-white" style="height: 6px;">
+                                        <div class="progress-bar bg-success" style="width: 78%;"></div>
+                                    </div>
+                                    <div class="text-end mt-1">
+                                        <span class="fs-12 text-muted fw-bold">78%</span>
+                                    </div>
+                                </div>
+
+                                <div class="assigned-site-card p-3 mb-3 rounded-3 bg-light-orange border-0">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h6 class="fw-bold mb-0 text-dark">Highway Bridge</h6>
+                                        <span class="badge bg-danger-soft text-danger px-3 py-1 rounded-pill fs-12 fw-medium">Delayed</span>
+                                    </div>
+                                    <div class="d-flex gap-3 mb-3 text-muted fs-12">
+                                        <span><i class="bi bi-people me-1"></i> 22 workers</span>
+                                        <span><i class="bi bi-tools me-1"></i> 8 machines</span>
+                                    </div>
+                                    <div class="progress rounded-pill bg-white" style="height: 6px;">
+                                        <div class="progress-bar bg-danger" style="width: 45%;"></div>
+                                    </div>
+                                    <div class="text-end mt-1">
+                                        <span class="fs-12 text-muted fw-bold">45%</span>
+                                    </div>
+                                </div>
+
+                                <div class="assigned-site-card p-3 rounded-3 bg-light-orange border-0">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h6 class="fw-bold mb-0 text-dark">Commercial Plaza</h6>
+                                        <span class="badge bg-success-soft text-success px-3 py-1 rounded-pill fs-12 fw-medium">On Track</span>
+                                    </div>
+                                    <div class="d-flex gap-3 mb-3 text-muted fs-12">
+                                        <span><i class="bi bi-people me-1"></i> 18 workers</span>
+                                        <span><i class="bi bi-tools me-1"></i> 3 machines</span>
+                                    </div>
+                                    <div class="progress rounded-pill bg-white" style="height: 6px;">
+                                        <div class="progress-bar bg-success" style="width: 78%;"></div>
+                                    </div>
+                                    <div class="text-end mt-1">
+                                        <span class="fs-12 text-muted fw-bold">78%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Task Progress -->
+                    <div class="col-lg-7">
+                        <div class="card border-0 shadow-sm border-radius-custom h-100">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold mb-4 text-dark">Weekly Task Progress</h5>
+                                <div style="height: 300px; position: relative;">
+                                    <canvas id="weeklyProgressChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supervisor List Section -->
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4 gap-3">
+                    <h5 class="fw-bold mb-0 text-dark">Supervisor List</h5>
+                    <button class="btn btn-primary-custom px-4 rounded-3 fs-14" data-bs-toggle="modal" data-bs-target="#addSupervisorModal">
+                        + Add Supervisor
+                    </button>
+                </div>
+
+                <div class="supervisor-list">
+                    <!-- List Item -->
+                    <div class="card border-0 shadow-sm mb-3 border-radius-custom overflow-hidden">
+                        <div class="card-body p-0">
+                            <div class="d-flex align-items-center flex-wrap flex-md-nowrap border-start border-5 border-yellow p-3">
+                                <div class="d-flex align-items-center flex-grow-1 gap-3 px-2">
+                                    <div class="bg-light-gray rounded-circle d-flex align-items-center justify-content-center fw-bold text-dark-gray" style="width: 48px; height: 48px; background-color: #f3f4f6;">RS</div>
+                                    <p class="mb-0 fw-bold text-dark fs-15">Raghav Singh</p>
+                                </div>
+                                <div class="px-3 flex-grow-1 text-md-center">
+                                    <p class="mb-0 text-dark-gray fs-14">Tower Block A</p>
+                                </div>
+                                <div class="px-3 flex-grow-1 text-md-center">
+                                    <p class="mb-0 text-dark-gray fs-14">Jun 17</p>
+                                </div>
+                                <div class="px-3 flex-grow-1 text-md-center">
+                                    <span class="badge bg-success border-0 px-4 py-2 rounded-2 fs-12 fw-medium">2 Reports Submiteed</span>
+                                </div>
+                                <div class="px-3 d-flex gap-3 justify-content-end align-items-center">
+                                    <button class="btn btn-link text-primary p-0"><i class="bi bi-eye fs-5"></i></button>
+                                    <button class="btn btn-link text-primary p-0"><i class="bi bi-pencil-square fs-5"></i></button>
+                                    <button class="btn btn-link text-danger p-0"><i class="bi bi-trash-fill fs-5"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm mb-3 border-radius-custom overflow-hidden">
+                        <div class="card-body p-0">
+                            <div class="d-flex align-items-center flex-wrap flex-md-nowrap border-start border-5 border-yellow p-3">
+                                <div class="d-flex align-items-center flex-grow-1 gap-3 px-2">
+                                    <div class="bg-light-gray rounded-circle d-flex align-items-center justify-content-center fw-bold text-dark-gray" style="width: 48px; height: 48px; background-color: #f3f4f6;">RS</div>
+                                    <p class="mb-0 fw-bold text-dark fs-15">Raghav Singh</p>
+                                </div>
+                                <div class="px-3 flex-grow-1 text-md-center">
+                                    <p class="mb-0 text-dark-gray fs-14">Tower Block A</p>
+                                </div>
+                                <div class="px-3 flex-grow-1 text-md-center">
+                                    <p class="mb-0 text-dark-gray fs-14">Jun 17</p>
+                                </div>
+                                <div class="px-3 flex-grow-1 text-md-center">
+                                    <span class="badge bg-success border-0 px-4 py-2 rounded-2 fs-12 fw-medium">2 Reports Submiteed</span>
+                                </div>
+                                <div class="px-3 d-flex gap-3 justify-content-end align-items-center">
+                                    <button class="btn btn-link text-primary p-0"><i class="bi bi-eye fs-5"></i></button>
+                                    <button class="btn btn-link text-primary p-0"><i class="bi bi-pencil-square fs-5"></i></button>
+                                    <button class="btn btn-link text-danger p-0"><i class="bi bi-trash-fill fs-5"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm mb-3 border-radius-custom overflow-hidden">
+                        <div class="card-body p-0">
+                            <div class="d-flex align-items-center flex-wrap flex-md-nowrap border-start border-5 border-yellow p-3">
+                                <div class="d-flex align-items-center flex-grow-1 gap-3 px-2">
+                                    <div class="bg-light-gray rounded-circle d-flex align-items-center justify-content-center fw-bold text-dark-gray" style="width: 48px; height: 48px; background-color: #f3f4f6;">RS</div>
+                                    <p class="mb-0 fw-bold text-dark fs-15">Raghav Singh</p>
+                                </div>
+                                <div class="px-3 flex-grow-1 text-md-center">
+                                    <p class="mb-0 text-dark-gray fs-14">Tower Block A</p>
+                                </div>
+                                <div class="px-3 flex-grow-1 text-md-center">
+                                    <p class="mb-0 text-dark-gray fs-14">Jun 17</p>
+                                </div>
+                                <div class="px-3 flex-grow-1 text-md-center">
+                                    <span class="badge bg-success border-0 px-4 py-2 rounded-2 fs-12 fw-medium">2 Reports Submiteed</span>
+                                </div>
+                                <div class="px-3 d-flex gap-3 justify-content-end align-items-center">
+                                    <button class="btn btn-link text-primary p-0"><i class="bi bi-eye fs-5"></i></button>
+                                    <button class="btn btn-link text-primary p-0"><i class="bi bi-pencil-square fs-5"></i></button>
+                                    <button class="btn btn-link text-danger p-0"><i class="bi bi-trash-fill fs-5"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm mb-3 border-radius-custom overflow-hidden">
+                        <div class="card-body p-0">
+                            <div class="d-flex align-items-center flex-wrap flex-md-nowrap border-start border-5 border-yellow p-3">
+                                <div class="d-flex align-items-center flex-grow-1 gap-3 px-2">
+                                    <div class="bg-light-gray rounded-circle d-flex align-items-center justify-content-center fw-bold text-dark-gray" style="width: 48px; height: 48px; background-color: #f3f4f6;">RS</div>
+                                    <p class="mb-0 fw-bold text-dark fs-15">Raghav Singh</p>
+                                </div>
+                                <div class="px-3 flex-grow-1 text-md-center">
+                                    <p class="mb-0 text-dark-gray fs-14">Tower Block A</p>
+                                </div>
+                                <div class="px-3 flex-grow-1 text-md-center">
+                                    <p class="mb-0 text-dark-gray fs-14">Jun 17</p>
+                                </div>
+                                <div class="px-3 flex-grow-1 text-md-center">
+                                    <span class="badge bg-success border-0 px-4 py-2 rounded-2 fs-12 fw-medium">2 Reports Submiteed</span>
+                                </div>
+                                <div class="px-3 d-flex gap-3 justify-content-end align-items-center">
+                                    <button class="btn btn-link text-primary p-0"><i class="bi bi-eye fs-5"></i></button>
+                                    <button class="btn btn-link text-primary p-0"><i class="bi bi-pencil-square fs-5"></i></button>
+                                    <button class="btn btn-link text-danger p-0"><i class="bi bi-trash-fill fs-5"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Supervisor Modal -->
+    <div class="modal fade" id="addSupervisorModal" tabindex="-1" aria-labelledby="addSupervisorModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 overflow-hidden" style="border-radius: 12px;">
+                <div class="modal-header bg-yellow border-0 justify-content-center py-3">
+                    <h5 class="modal-title fw-bold text-white fs-4" id="addSupervisorModalLabel">Add supervisor Details</h5>
+                    <button type="button" class="btn-close btn-close-white position-absolute end-0 me-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="addSupervisorForm">
+                        <div class="row g-3">
+                            <!-- Name -->
+                            <div class="col-12 mb-2">
+                                <label class="form-label modal-label">Name</label>
+                                <input type="text" class="form-control modal-input" placeholder="Enter Name">
+                            </div>
+                            
+                            <!-- Classification ID and Mobile -->
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label modal-label">Job Classification ID</label>
+                                <input type="text" class="form-control modal-input" placeholder="0225544">
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label modal-label">Mobile</label>
+                                <input type="text" class="form-control modal-input" placeholder="0011223344">
+                            </div>
+
+                            <!-- Project Name and Designation -->
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label modal-label">Project Name</label>
+                                <input type="text" class="form-control modal-input" placeholder="Enter Project Name">
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label modal-label">Designation</label>
+                                <input type="text" class="form-control modal-input" placeholder="Enter Designation">
+                            </div>
+
+                            <!-- Job and Job Classification -->
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label modal-label">Job</label>
+                                <input type="text" class="form-control modal-input" placeholder="Enter Job">
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label modal-label">Job Classification</label>
+                                <input type="text" class="form-control modal-input" placeholder="Enter Job Classification">
+                            </div>
+
+                            <!-- Category and Subcategory -->
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label modal-label">Job_Classification_Category</label>
+                                <input type="text" class="form-control modal-input" placeholder="Enter Job_Classification_Category">
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="form-label modal-label">Job_Classification_Subcategory</label>
+                                <input type="text" class="form-control modal-input" placeholder="Enter Job_Classification_Subcategory">
+                            </div>
+
+                            <!-- Save Button -->
+                            <div class="col-12 mt-4">
+                                <button type="button" class="btn bg-yellow text-white fw-bold w-100 py-3 rounded-3 shadow-sm border-0 hover-scale" style="font-size: 1.2rem;">Save</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('weeklyProgressChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+                    datasets: [
+                        {
+                            label: 'Completed',
+                            data: [10, 11, 5, 10, 11, 5],
+                            backgroundColor: '#fbbf24', // yellow
+                            borderRadius: 0,
+                            stack: 'stack1'
+                        },
+                        {
+                            label: 'In Progress',
+                            data: [3, 2, 4, 3, 2, 4],
+                            backgroundColor: '#3b82f6', // blue
+                            borderRadius: 0,
+                            stack: 'stack1',
+                            barPercentage: 1
+                        },
+                        {
+                            label: 'Idle',
+                            data: [15, 10, 13, 15, 10, 13],
+                            backgroundColor: '#9ca3af', // gray
+                            borderRadius: 0,
+                            stack: 'stack2'
+                        }
+                    ]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { font: { size: 11 }, color: '#6b7280' }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            max: 16,
+                            ticks: { stepSize: 4, font: { size: 11 }, color: '#6b7280' },
+                            grid: { color: '#f3f4f6' },
+                            border: { display: false }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
